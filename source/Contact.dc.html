@@ -124,12 +124,12 @@
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;contactEmail&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;desk@kalkimaterials.com&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;whatsappNumber&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;5999XXXXXXX&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;contactEmail&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;desk@kalkimaterials.com&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;whatsappNumber&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;31624939205&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 class Component extends DCLogic {
   state = { sent: false };
   renderVals() {
     const email = this.props.contactEmail ?? 'desk@kalkimaterials.com';
-    const raw = this.props.whatsappNumber ?? '5999XXXXXXX';
+    const raw = this.props.whatsappNumber ?? '31624939205';
     const wa = /x/i.test(raw) ? '' : raw.replace(/[^0-9]/g, '');
     return {
       sent: this.state.sent,
