@@ -3,6 +3,7 @@
   "directoryListing": false,
   "redirects": [
     { "source": "/index.html", "destination": "/", "type": 301 },
+    { "source": "/MaterialDrop.dc.html", "destination": "/materialdrop", "type": 301 },
     { "source": "/Home.dc.html", "destination": "/", "type": 301 },
     { "source": "/About.dc.html", "destination": "/about", "type": 301 },
     { "source": "/Contact.dc.html", "destination": "/contact", "type": 301 },
@@ -21,6 +22,7 @@
     { "source": "/fb-hout", "destination": "/FB Hout.dc.html" },
     { "source": "/mas-maya", "destination": "/Mas Maya.dc.html" },
     { "source": "/tarimatec", "destination": "/Tarimatec.dc.html" },
-    { "source": "/wow-design", "destination": "/Wow Design.dc.html" }
+    { "source": "/wow-design", "destination": "/Wow Design.dc.html" },
+    { "source": "/materialdrop", "destination": "/MaterialDrop.dc.html" }
   ]
 }
