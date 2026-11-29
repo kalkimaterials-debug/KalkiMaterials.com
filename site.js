@@ -107,7 +107,7 @@
       }
       error.hidden = true;
       if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
-      fetch(kind === 'onJoin' ? '/api/newsletter' : '/api/catalogue', {
+      fetch(kind === 'onJoin' ? '/api/newsletter' : kind === 'materialDrop' ? '/api/materialdrop' : '/api/catalogue', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)

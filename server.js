@@ -128,7 +128,24 @@ async function handleNewsletter(d) {
   return 200;
 }
 
-const ROUTES = { '/api/catalogue': handleCatalogue, '/api/newsletter': handleNewsletter };
+async function handleMaterialDrop(d) {
+  const f = {
+    name: clean(d.name, 200), company: clean(d.company, 200), email: clean(d.email, 200),
+    role: clean(d.role, 100), address: clean(d.address, 1000), island: clean(d.island, 100),
+  };
+  if (!f.name || !f.address || !EMAIL_RE.test(f.email)) return 400;
+  await resend('/emails', {
+    from: fromVisitor(f.name), to: [TO], reply_to: f.email,
+    subject: `Material Drop sign-up — ${f.name}${f.company ? ' (' + f.company + ')' : ''} <${f.email}>`,
+    html: intro(`${f.name} (${f.email}) signed up for the first Material Drop on the website. Confirm the address by email before shipping.`) +
+      table([['Name', f.name], ['Studio or company', f.company], ['Email', f.email], ['Role', f.role],
+        ['Shipping address', f.address], ['Island or country', f.island]]),
+  });
+  await addToAudience(f.email, f.name);
+  return 200;
+}
+
+const ROUTES = { '/api/catalogue': handleCatalogue, '/api/newsletter': handleNewsletter, '/api/materialdrop': handleMaterialDrop };
 
 function readJson(req) {
   return new Promise((resolve, reject) => {

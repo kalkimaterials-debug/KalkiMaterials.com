@@ -26,6 +26,7 @@ const TITLES = {
   'Mas Maya': 'Mas Maya, lime plaster — Kalki Materials',
   'Tarimatec': 'Tarimatec, exterior system — Kalki Materials',
   'Wow Design': 'Wow Design, porcelain — Kalki Materials',
+  'MaterialDrop': 'Kalki Material Drop | One material a month for architects and designers',
 };
 
 // Google Analytics 4 measurement ID.
@@ -33,6 +34,7 @@ const GA_ID = 'G-SS20NMKHQG';
 
 // Meta descriptions, used by search engines and AI assistants.
 const DESCRIPTIONS = {
+  'MaterialDrop': 'Get a sample of one new material every month, with the technical facts you need to specify it. First drop: 29 January 2027.',
   'Home': 'Kalki Materials supplies architects, interior designers and contractors in Aruba, Bonaire and Curaçao with four European surface lines: engineered oak, limestone plaster, composite decking and cladding, and pool porcelain.',
   'About': 'Kalki Materials is a curated B2B material distributor for the ABC islands, bringing four European manufacturers into one relationship with specification support, import and delivery.',
   'Contact': 'Request the Kalki Materials catalogue or physical samples, or tell us about your project in Aruba, Bonaire or Curaçao.',
