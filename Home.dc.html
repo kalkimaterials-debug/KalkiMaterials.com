@@ -4,6 +4,7 @@
 dc-if[hidden]{display:none}
 @media (max-width:700px){.only-desktop{display:none !important}}
 @media (min-width:701px){.only-mobile{display:none !important}}
+@media (min-width:701px) and (max-width:900px){nav[aria-label="Main"]{flex-wrap:nowrap !important;gap:12px !important}nav[aria-label="Main"] a,nav[aria-label="Main"] button{font-size:0.68rem !important;letter-spacing:.05em !important;white-space:nowrap}nav[aria-label="Main"] a[href*="catalogue"]{padding:0.55rem 0.7rem !important}header>div{gap:12px !important}header>div>a{white-space:nowrap}}
 button[aria-controls="kalki-materials-panel"][aria-expanded="true"]{color:#FBF6EC !important}
 button[aria-controls="kalki-materials-panel"][aria-expanded="true"] svg,button[aria-controls="kalki-mobile-materials"][aria-expanded="true"] svg{transform:rotate(180deg) !important}
 .h0:hover{color:#FBF6EC !important}
@@ -29,6 +30,7 @@ button[aria-controls="kalki-materials-panel"][aria-expanded="true"] svg,button[a
       <nav style="display:flex;align-items:center;gap:clamp(14px,2.2vw,32px);flex-wrap:wrap" aria-label="Main">
         <button class="h0" style="appearance:none;background:none;border:0;padding:0;margin:0;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:0.8rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(251,246,236,.72)" aria-controls="kalki-materials-panel" aria-expanded="false" data-ref="btnRef" type="button">Materials<svg style="transition:transform .2s ease;transform:rotate(0deg)" aria-hidden="true" viewBox="0 0 10 10" height="10" width="10"><path stroke-width="1.3" stroke="currentColor" fill="none" d="M1.5 3.5 5 7l3.5-3.5"></path></svg></button>
         <a class="h0" style="font-size:0.8rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(251,246,236,.72)" href="About.dc.html">About</a>
+        <a class="h0" style="font-size:0.8rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(251,246,236,.72)" href="MaterialDrop.dc.html">Material Drop</a>
         <a class="h0" style="font-size:0.8rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(251,246,236,.72)" href="Contact.dc.html">Contact</a>
         <a class="h1" style="font-size:0.8rem;letter-spacing:.1em;text-transform:uppercase;color:#26221B;background:#E4D3AE;padding:0.7rem 1.2rem" href="Contact.dc.html#catalogue">Download catalogue</a>
       </nav>
@@ -119,6 +121,7 @@ button[aria-controls="kalki-materials-panel"][aria-expanded="true"] svg,button[a
         </div>
       </dc-if>
       <a style="display:flex;align-items:center;min-height:52px;border-bottom:1px solid rgba(251,246,236,.12);font-size:0.85rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(251,246,236,.72)" href="About.dc.html">About</a>
+      <a style="display:flex;align-items:center;min-height:52px;border-bottom:1px solid rgba(251,246,236,.12);font-size:0.85rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(251,246,236,.72)" href="MaterialDrop.dc.html">Material Drop</a>
       <a style="display:flex;align-items:center;min-height:52px;border-bottom:1px solid rgba(251,246,236,.12);font-size:0.85rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(251,246,236,.72)" href="Contact.dc.html">Contact</a>
       <a class="h1" style="margin-top:1.2rem;display:flex;align-items:center;justify-content:center;min-height:48px;font-size:0.8rem;letter-spacing:.1em;text-transform:uppercase;color:#26221B;background:#E4D3AE" href="Contact.dc.html#catalogue">Download catalogue</a>
     </nav>
