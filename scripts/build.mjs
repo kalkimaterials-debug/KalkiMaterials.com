@@ -265,7 +265,7 @@ const SHARED_CSS = [
   '@media (max-width:700px){.only-desktop{display:none !important}}',
   '@media (min-width:701px){.only-mobile{display:none !important}}',
   // Keep the header on one line between the mobile and full-width layouts.
-  '@media (min-width:701px) and (max-width:900px){nav[aria-label="Main"]{flex-wrap:nowrap !important;gap:12px !important}nav[aria-label="Main"] a,nav[aria-label="Main"] button{font-size:0.68rem !important;letter-spacing:.05em !important;white-space:nowrap}nav[aria-label="Main"] a[href*="catalogue"]{padding:0.55rem 0.7rem !important}header>div{gap:12px !important}header>div>a{white-space:nowrap}}',
+  '@media (min-width:701px) and (max-width:940px){nav[aria-label="Main"]{flex-wrap:nowrap !important;gap:12px !important}nav[aria-label="Main"] a,nav[aria-label="Main"] button{font-size:0.68rem !important;letter-spacing:.05em !important;white-space:nowrap}nav[aria-label="Main"] a[href*="catalogue"]{padding:0.55rem 0.7rem !important}header>div{gap:12px !important}header>div>a{white-space:nowrap}}',
   // Open states of the header's Materials buttons.
   'button[aria-controls="kalki-materials-panel"][aria-expanded="true"]{color:#FBF6EC !important}',
   'button[aria-controls="kalki-materials-panel"][aria-expanded="true"] svg,button[aria-controls="kalki-mobile-materials"][aria-expanded="true"] svg{transform:rotate(180deg) !important}',
