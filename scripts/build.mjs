@@ -307,6 +307,17 @@ function buildPage(file) {
   canonical.setAttribute('rel', 'canonical');
   canonical.setAttribute('href', url);
   head.appendChild(canonical);
+  for (const [rel, href, extra] of [
+    ['icon', '/favicon.ico', { sizes: '48x48' }],
+    ['icon', '/assets/favicon-32.png', { type: 'image/png', sizes: '32x32' }],
+    ['apple-touch-icon', '/assets/apple-touch-icon.png', { sizes: '180x180' }],
+  ]) {
+    const l = document.createElement('link');
+    l.setAttribute('rel', rel);
+    l.setAttribute('href', href);
+    for (const [a, v] of Object.entries(extra)) l.setAttribute(a, v);
+    head.appendChild(l);
+  }
   if (base === 'Home') {
     const ld = document.createElement('script');
     ld.setAttribute('type', 'application/ld+json');
