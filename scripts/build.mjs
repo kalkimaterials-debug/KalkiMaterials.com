@@ -27,13 +27,14 @@ const TITLES = {
   'Tarimatec': 'Tarimatec, exterior system — Kalki Materials',
   'Wow Design': 'Wow Design, porcelain — Kalki Materials',
   'MaterialDrop': 'Kalki Material Drop | One material a month for architects and designers',
+  'Privacy': 'Privacy statement — Kalki Materials',
 };
 
 // Google Analytics 4 measurement ID.
-const GA_ID = 'G-SS20NMKHQG';
 
 // Meta descriptions, used by search engines and AI assistants.
 const DESCRIPTIONS = {
+  'Privacy': 'How Kalki Materials (IDEA II B.V.) handles personal data collected through this website: what we collect, why, who receives it and your rights.',
   'MaterialDrop': 'Get a sample of one new material every month, with the technical facts you need to specify it. First drop: 29 January 2027.',
   'Home': 'Kalki Materials supplies architects, interior designers and contractors in Aruba, Bonaire and Curaçao with four European surface lines: engineered oak, limestone plaster, composite decking and cladding, and pool porcelain.',
   'About': 'Kalki Materials is a curated B2B material distributor for the ABC islands, bringing four European manufacturers into one relationship with specification support, import and delivery.',
@@ -283,13 +284,6 @@ function buildPage(file) {
 
   const head = document.head;
   head.innerHTML = '<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">';
-  const gaLoader = document.createElement('script');
-  gaLoader.setAttribute('async', '');
-  gaLoader.setAttribute('src', 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID);
-  head.appendChild(gaLoader);
-  const gaInit = document.createElement('script');
-  gaInit.textContent = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`;
-  head.appendChild(gaInit);
   const title = document.createElement('title');
   title.textContent = TITLES[base] || 'Kalki Materials';
   head.appendChild(title);
