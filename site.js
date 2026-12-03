@@ -113,7 +113,7 @@
         body: JSON.stringify(data)
       }).then(function (res) {
         if (!res.ok) throw new Error(res.status);
-        if (window.gtag) gtag('event', kind === 'onJoin' ? 'sign_up' : 'generate_lead', { form: kind === 'onJoin' ? 'newsletter' : 'catalogue' });
+        if (window.gtag) gtag('event', kind === 'onJoin' ? 'sign_up' : 'generate_lead', { form: kind === 'onJoin' ? 'newsletter' : kind === 'materialDrop' ? 'material_drop' : 'catalogue' });
         if (kind === 'onJoin') {
           if (btn) btn.textContent = 'Joined';
         } else {
@@ -122,7 +122,7 @@
         }
       }).catch(function () {
         if (btn) { btn.disabled = false; btn.textContent = label; }
-        error.textContent = 'Something went wrong. Please try again, or email us at Kalkimaterials@gmail.com.';
+        error.textContent = 'Something went wrong. Please try again, or email us at desk@kalkimaterials.com.';
         error.hidden = false;
       });
     });
@@ -146,4 +146,85 @@
   };
   tryPlay();
   setTimeout(tryPlay, 400);
+})();
+
+// ---- Cookie consent: Google Analytics loads only after the visitor accepts ----
+(function () {
+  var GA_ID = 'G-SS20NMKHQG';
+  var KEY = 'kalki-cookie-consent';
+  var banner;
+
+  function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function write(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+
+  function loadAnalytics() {
+    if (window.kalkiGaLoaded) { window['ga-disable-' + GA_ID] = false; return; }
+    window.kalkiGaLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+  }
+
+  function stopAnalytics() {
+    window['ga-disable-' + GA_ID] = true;
+    var host = location.hostname.replace(/^www\./, '');
+    document.cookie.split(';').forEach(function (c) {
+      var name = c.split('=')[0].trim();
+      if (name === '_ga' || name.indexOf('_ga_') === 0 || name === '_gid') {
+        ['', '.' + host, '.www.' + host, 'www.' + host].forEach(function (d) {
+          document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+        });
+      }
+    });
+  }
+
+  function hide() { if (banner) { banner.remove(); banner = null; } }
+
+  function choose(v) {
+    write(v);
+    if (v === 'granted') loadAnalytics(); else stopAnalytics();
+    hide();
+  }
+
+  function showBanner() {
+    if (banner) return;
+    banner = document.createElement('div');
+    banner.setAttribute('role', 'dialog');
+    banner.setAttribute('aria-label', 'Cookie preferences');
+    banner.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:100;background:#26221B;color:#EAE2D2;padding:1rem clamp(16px,4vw,48px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.9rem 2rem;font-family:Manrope,sans-serif;font-size:0.86rem;line-height:1.6;box-shadow:0 -8px 30px rgba(0,0,0,.25)';
+    var text = document.createElement('div');
+    text.style.cssText = 'flex:1 1 360px;max-width:760px';
+    text.innerHTML = 'We would like to use Google Analytics cookies to see how visitors use this site and improve it. Nothing is loaded unless you accept. <a href="Privacy.dc.html" style="color:#E4C7A8;text-decoration:underline">Privacy statement</a>';
+    var row = document.createElement('div');
+    row.style.cssText = 'display:flex;gap:0.7rem;flex:none';
+    function mk(label, v, filled) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      b.style.cssText = 'font-family:Manrope,sans-serif;font-weight:500;font-size:0.86rem;padding:0.7rem 1.5rem;cursor:pointer;border:1px solid ' + (filled ? '#B8623E;background:#B8623E;color:#FBF6EC' : 'rgba(234,226,210,.55);background:transparent;color:#EAE2D2');
+      b.addEventListener('click', function () { choose(v); });
+      return b;
+    }
+    row.appendChild(mk('Decline', 'denied', false));
+    row.appendChild(mk('Accept', 'granted', true));
+    banner.appendChild(text);
+    banner.appendChild(row);
+    document.body.appendChild(banner);
+  }
+
+  var saved = read();
+  if (saved === 'granted') loadAnalytics();
+  else if (saved !== 'denied') showBanner();
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-cookie-settings]') : null;
+    if (!t) return;
+    e.preventDefault();
+    showBanner();
+  });
 })();
