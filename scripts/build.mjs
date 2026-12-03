@@ -294,8 +294,15 @@ function buildPage(file) {
   title.textContent = TITLES[base] || 'Kalki Materials';
   head.appendChild(title);
   const url = 'https://www.kalkimaterials.com/' + cleanPath(file);
+  const OG_IMAGES = { 'FB Hout': 'fb-hout', 'Mas Maya': 'mas-maya', 'Tarimatec': 'tarimatec', 'Wow Design': 'wow-design', 'MaterialDrop': 'materialdrop' };
+  const ogImage = 'https://www.kalkimaterials.com/assets/og/' + (OG_IMAGES[base] || 'default') + '.jpg';
   const metas = [['name', 'description', DESCRIPTIONS[base]], ['property', 'og:title', title.textContent],
-    ['property', 'og:description', DESCRIPTIONS[base]], ['property', 'og:url', url], ['property', 'og:type', 'website']];
+    ['property', 'og:description', DESCRIPTIONS[base]], ['property', 'og:url', url], ['property', 'og:type', 'website'],
+    ['property', 'og:site_name', 'Kalki Materials'],
+    ['property', 'og:image', ogImage], ['property', 'og:image:width', '1200'], ['property', 'og:image:height', '630'],
+    ['property', 'og:image:alt', 'Kalki Materials'],
+    ['name', 'twitter:card', 'summary_large_image'], ['name', 'twitter:title', title.textContent],
+    ['name', 'twitter:description', DESCRIPTIONS[base]], ['name', 'twitter:image', ogImage]];
   for (const [attr, key, content] of metas) {
     if (!content) continue;
     const m = document.createElement('meta');
